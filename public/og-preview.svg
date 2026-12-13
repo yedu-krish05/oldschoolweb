@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F9F6EE"/>
+  <!-- Notebook rules -->
+  <g stroke="#23539F" stroke-opacity="0.12" stroke-width="1.5">
+    <line x1="0" y1="90" x2="1200" y2="90"/>
+    <line x1="0" y1="150" x2="1200" y2="150"/>
+    <line x1="0" y1="210" x2="1200" y2="210"/>
+    <line x1="0" y1="270" x2="1200" y2="270"/>
+    <line x1="0" y1="330" x2="1200" y2="330"/>
+    <line x1="0" y1="390" x2="1200" y2="390"/>
+    <line x1="0" y1="450" x2="1200" y2="450"/>
+    <line x1="0" y1="510" x2="1200" y2="510"/>
+    <line x1="0" y1="570" x2="1200" y2="570"/>
+  </g>
+  <line x1="130" y1="0" x2="130" y2="630" stroke="#C43E3B" stroke-opacity="0.38" stroke-width="3"/>
+  <rect x="176" y="130" width="96" height="96" rx="22" fill="#FFFDF8" stroke="#1C1E26" stroke-width="3.5"/>
+  <path d="M204 160L218 174M218 160L204 174" stroke="#C43E3B" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="242" cy="196" r="10" stroke="#23539F" stroke-width="4"/>
+  <text x="176" y="315" fill="#1C1E26" font-family="Georgia, serif" font-size="68" font-weight="700">Old School</text>
+  <text x="176" y="378" fill="#555966" font-family="system-ui, sans-serif" font-size="30">Some games never get old.</text>
+  <text x="176" y="438" fill="#23539F" font-family="system-ui, sans-serif" font-size="22" font-weight="600">Six Classic Pen-and-Paper Games for Android</text>
+</svg>

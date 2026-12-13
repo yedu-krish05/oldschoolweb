@@ -1,0 +1,28 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+# Release APK binary: copied in locally to public/downloads/ for the site
+# build, kept out of git (79 MB). For git-based deploys host it over HTTPS
+# and set apkUrl in src/config/release.ts instead. See README.
+public/downloads/*.apk
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

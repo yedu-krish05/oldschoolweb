@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --paper-bg: #F9F6EE;
+    --paper-surface: #FFFDF8;
+    --paper-alt: #F1ECE0;
+    --paper-inset: #EAE3D2;
+    --ink-primary: #1C1E26;
+    --ink-secondary: #525766;
+    --ink-muted: #5F6575;
+    --rule-blue: rgba(35, 83, 159, 0.12);
+    --rule-margin: rgba(196, 62, 59, 0.34);
+    --graph-grid: rgba(35, 83, 159, 0.085);
+    --border-paper: rgba(28, 30, 38, 0.14);
+    --border-strong: rgba(28, 30, 38, 0.28);
+    --accent-pen: #23539F;
+    --accent-pen-hover: #1A407D;
+    --accent-red: #C43E3B;
+    --accent-green: #2A6F4E;
+    --accent-amber: #8A5A0E;
+    --paper-shadow: 0 10px 28px -8px rgba(28, 30, 38, 0.1), 0 2px 6px -1px rgba(28, 30, 38, 0.05);
+    --card-shadow: 0 6px 18px -6px rgba(28, 30, 38, 0.08), 0 1px 3px rgba(28, 30, 38, 0.04);
+  }
+
+  .dark {
+    --paper-bg: #13151B;
+    --paper-surface: #1A1D26;
+    --paper-alt: #202430;
+    --paper-inset: #272C3A;
+    --ink-primary: #F3EFE4;
+    --ink-secondary: #C2C7D6;
+    --ink-muted: #8E95A8;
+    --rule-blue: rgba(125, 168, 240, 0.09);
+    --rule-margin: rgba(234, 110, 107, 0.28);
+    --graph-grid: rgba(125, 168, 240, 0.07);
+    --border-paper: rgba(243, 239, 228, 0.12);
+    --border-strong: rgba(243, 239, 228, 0.25);
+    --accent-pen: #6BA3FF;
+    --accent-pen-hover: #8AB8FF;
+    --accent-red: #EA6E6B;
+    --accent-green: #58C18E;
+    --accent-amber: #EAB354;
+    --paper-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3);
+    --card-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.45), 0 1px 4px rgba(0, 0, 0, 0.25);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--paper-bg);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--paper-bg);
+    color: var(--ink-primary);
+    transition: background-color 240ms ease, color 240ms ease;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(35, 83, 159, 0.18);
+    color: var(--ink-primary);
+  }
+
+  .dark ::selection {
+    background-color: rgba(107, 163, 255, 0.24);
+  }
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+}
+
+.font-hand {
+  font-family: 'Kalam', 'Comic Sans MS', cursive;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Authentic notebook textures */
+.bg-ruled-paper {
+  background-color: var(--paper-surface);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    var(--rule-blue) 31px,
+    var(--rule-blue) 32px
+  );
+}
+
+.bg-graph-paper {
+  background-color: var(--paper-bg);
+  background-image:
+    linear-gradient(to right, var(--graph-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--graph-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-dotted-paper {
+  background-color: var(--paper-surface);
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Margin line accent for notebook sheets */
+.notebook-sheet {
+  position: relative;
+  background-color: var(--paper-surface);
+  border: 1px solid var(--border-paper);
+  box-shadow: var(--paper-shadow);
+}
+
+.notebook-margin-line {
+  background-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent 44px,
+    var(--rule-margin) 44px,
+    var(--rule-margin) 45.5px,
+    transparent 45.5px
+  );
+}
+
+/* Subtle punch-hole motif */
+.punch-hole {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background-color: var(--paper-bg);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+/* Smooth focus visibility */
+:focus-visible {
+  outline: 2px solid var(--accent-pen);
+  outline-offset: 2px;
+}
+
+/* ---- Motion: entrances, floats, reveals (all disabled under reduced-motion below) ---- */
+@keyframes os-fade-up {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes os-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+@keyframes os-pop {
+  0% { transform: scale(0.3); opacity: 0; }
+  70% { transform: scale(1.18); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes os-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-9deg); }
+  75% { transform: rotate(9deg); }
+}
+@keyframes os-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes os-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes os-spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes os-pulse-glow {
+  0%, 100% { box-shadow: 0 8px 20px -4px color-mix(in srgb, var(--accent-pen) 45%, transparent); }
+  50% { box-shadow: 0 8px 28px -2px color-mix(in srgb, var(--accent-pen) 75%, transparent); }
+}
+
+.animate-os-fade-up { animation: os-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-os-float { animation: os-float 5s ease-in-out infinite; }
+.animate-os-pop { animation: os-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-os-marquee { animation: os-marquee 30s linear infinite; }
+.marquee-hover:hover .animate-os-marquee { animation-play-state: paused; }
+.animate-os-spin-slow { animation: os-spin-slow 16s linear infinite; }
+.animate-os-pulse-glow { animation: os-pulse-glow 2.6s ease-in-out infinite; }
+.group:hover .group-hover-wiggle { animation: os-wiggle 0.45s ease-in-out; }
+
+/* Hand-drawn underline that sketches itself in */
+.animate-os-draw {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: os-draw 1.1s 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Scroll reveal: hidden until Reveal.tsx adds .is-visible via IntersectionObserver */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Pencil-shine sweep across primary buttons */
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%);
+  transform: translateX(-130%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+.btn-shine:hover::after { transform: translateX(130%); }
+
+/* Soft shine sweep across cards on hover */
+.card-shine { position: relative; overflow: hidden; }
+.card-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.16) 50%, transparent 58%);
+  transform: translateX(-130%) skewX(-8deg);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.card-shine:hover::after { transform: translateX(130%) skewX(-8deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  .animate-os-float,
+  .animate-os-marquee,
+  .animate-os-spin-slow,
+  .animate-os-pulse-glow { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
