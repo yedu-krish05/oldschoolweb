@@ -43,10 +43,11 @@ export const RELEASE_CONFIG: ReleaseConfig = {
   packagePlatform: 'Android (APK)',
   version: '1.0.0',
   apkSize: '76.4 MB',
-  // Bundled with the site build from `public/downloads/old-school.apk`
-  // (git-ignored release artifact). For a git-based deploy, switch this to
-  // an external HTTPS release URL instead — one line, no other changes.
-  apkUrl: '/downloads/old-school.apk',
+  // Hosted as a GitHub Release asset on this repo, so every publish
+  // (build-from-repo hosts included) serves the APK. The release page is
+  // https://github.com/yedu-krish05/oldschoolweb/releases/tag/v1.0.0
+  apkUrl:
+    'https://github.com/yedu-krish05/oldschoolweb/releases/download/v1.0.0/old-school.apk',
   releasedAt: '2026-12-13',
   contactEmail: 'yedukrish88@gmail.com',
 }

@@ -28,7 +28,7 @@ need to edit when publishing a new APK:
 
 | Field | Meaning |
 | --- | --- |
-| `apkUrl` | Where the signed APK is served from. Currently the bundled path `/downloads/old-school.apk` (file in `public/downloads/`, git-ignored). To host externally instead, set a real HTTPS release URL here (e.g. a GitHub Release asset) — nothing else changes. Leave `null` to disable the button. |
+| `apkUrl` | HTTPS URL of the hosted APK. Currently the GitHub Release asset `https://github.com/yedu-krish05/oldschoolweb/releases/download/v1.0.0/old-school.apk` (release page: `releases/tag/v1.0.0`). For a new version: create a new GitHub Release (e.g. `v1.0.1`), upload the new APK asset, and update this URL + `version`/`apkSize`. Leave `null` to disable the button. |
 | `version` | e.g. `"1.0.0"` — displayed in the download card and button. |
 | `apkSize` | e.g. `"18.4 MB"` — displayed in the download card. |
 | `contactEmail` | Support email shown in the footer. |
@@ -43,11 +43,11 @@ Safety behaviour, by design:
   (`example.com`, `your-domain`, `changeme`, …) are rejected automatically
   (`isValidApkUrl`).
 - Version and file size show clearly marked placeholders while unset.
-- The bundled APK (`public/downloads/old-school.apk`, ~76 MB) is **git-ignored**:
-  `dist/` built locally includes it, but a fresh clone / git-based CI deploy
-  will not have the file — for those, host the APK externally over HTTPS and
-  set `apkUrl` to its URL. **Never commit signing keys, passwords, or
-  Firebase/private credentials to this repository.**
+- The APK is hosted **outside the repo** as a GitHub Release asset, so builds
+  from a fresh clone always link to a working download. Do not commit the APK
+  binary (git-ignored under `public/downloads/`) or signing keys, passwords,
+  or Firebase/private credentials to this repository. (An earlier bundled-copy
+  setup caused a published-site 404 — external hosting avoids that.)
 
 ## Deploy
 

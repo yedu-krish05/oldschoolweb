@@ -9,9 +9,9 @@ lerna-debug.log*
 
 node_modules
 dist
-# Release APK binary: copied in locally to public/downloads/ for the site
-# build, kept out of git (79 MB). For git-based deploys host it over HTTPS
-# and set apkUrl in src/config/release.ts instead. See README.
+# Release APK binary: hosted as a GitHub Release asset (see apkUrl in
+# src/config/release.ts), never committed. This rule stops an accidental
+# local copy in public/downloads/ from entering git history.
 public/downloads/*.apk
 dist-ssr
 *.local
