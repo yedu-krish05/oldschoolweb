@@ -92,9 +92,14 @@ export function DownloadSection({ config = RELEASE_CONFIG }: DownloadSectionProp
             {/* Download action */}
             <div className="mt-6">
               {hasValidUrl ? (
+                // Direct navigation to the GitHub Release asset (302 -> signed
+                // Azure Blob URL, Content-Disposition: attachment). No Vercel
+                // proxy/function is involved. target=_blank keeps the download
+                // isolated from this page; the cross-origin `download` attr is
+                // ignored by browsers, so it is intentionally omitted.
                 <a
                   href={config.apkUrl!}
-                  download
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="btn-shine animate-os-pulse-glow inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[var(--accent-pen)] px-6 py-4 text-base font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-pen-hover)] sm:w-auto"
                 >

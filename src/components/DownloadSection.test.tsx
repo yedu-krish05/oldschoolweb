@@ -37,6 +37,9 @@ describe('DownloadSection', () => {
 
     const link = screen.getByRole('link', { name: /download apk \(v1\.0\.0\)/i })
     expect(link).toHaveAttribute('href', CONFIGURED.apkUrl)
+    // Cross-origin release asset: open in a new tab as a clean top-level
+    // navigation (the `download` attribute is ignored cross-origin).
+    expect(link).toHaveAttribute('target', '_blank')
     expect(screen.getByText('1.0.0')).toBeInTheDocument()
     expect(screen.getByText('18.4 MB')).toBeInTheDocument()
   })
