@@ -31,6 +31,8 @@ need to edit when publishing a new APK:
 | `apkUrl` | HTTPS URL of the hosted APK. Currently the GitHub Release asset `https://github.com/yedu-krish05/oldschoolweb/releases/download/v1.0.0/old-school.apk` (release page: `releases/tag/v1.0.0`). For a new version: create a new GitHub Release (e.g. `v1.0.1`), upload the new APK asset, and update this URL + `version`/`apkSize`. Leave `null` to disable the button. |
 | `version` | e.g. `"1.0.0"` — displayed in the download card and button. |
 | `apkSize` | e.g. `"18.4 MB"` — displayed in the download card. |
+| `apkSha256` | SHA-256 of the hosted APK as 64 lowercase hex characters (no `sha256:` prefix), copied from the GitHub Release asset metadata (`digest` field). |
+| `releasePageUrl` | HTTPS GitHub release-page URL (`https://github.com/<owner>/<repo>/releases/tag/vX.Y.Z`) — the fallback if the direct asset download misbehaves. |
 | `contactEmail` | Support email shown in the footer. |
 | — | The Privacy Policy is built in (`src/components/PrivacyPolicy.tsx`, served at `#privacy`) — edit that component to update its text. |
 | `SCREENSHOT_SLOTS[].imageSrc` | Real screenshots later: drop captures in `public/screenshots/` and set paths like `/screenshots/home-hub.png`. |
@@ -43,6 +45,12 @@ Safety behaviour, by design:
   (`example.com`, `your-domain`, `changeme`, …) are rejected automatically
   (`isValidApkUrl`).
 - Version and file size show clearly marked placeholders while unset.
+- **Publishing a new release:** update `apkUrl`, `releasePageUrl`, `apkSha256`,
+  `version`, and `apkSize` **together** in `release.ts` (all five describe the
+  same release), then run `npm test && npm run build` and smoke-test the exact
+  published URL before deploying. `apkSha256`/`releasePageUrl` are format-checked
+  by `isValidSha256`/`isValidReleasePageUrl` (tests in `src/config/release.test.ts`);
+  they do not change the existing `apkUrl` validation or download behavior.
 - The APK is hosted **outside the repo** as a GitHub Release asset, so builds
   from a fresh clone always link to a working download. Do not commit the APK
   binary (git-ignored under `public/downloads/`) or signing keys, passwords,

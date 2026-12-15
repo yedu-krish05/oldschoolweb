@@ -32,6 +32,10 @@ export interface ReleaseConfig {
   apkSize: string | null
   /** Full HTTPS URL to the hosted APK (e.g. "https://github.com/org/repo/releases/download/v1.0.0/old-school-v1.0.0.apk") */
   apkUrl: string | null
+  /** SHA-256 of the hosted APK as 64 lowercase hex characters, exactly as published in the hosting release's asset metadata. Null until a digest is recorded. */
+  apkSha256: string | null
+  /** HTTPS URL of the GitHub release page for this version — the fallback if the direct asset download misbehaves. Null until published. */
+  releasePageUrl: string | null
   /** Optional release date string, e.g. "2026-12-15" */
   releasedAt: string | null
   /** Contact placeholder — replace with your official support email */
@@ -41,14 +45,18 @@ export interface ReleaseConfig {
 export const RELEASE_CONFIG: ReleaseConfig = {
   appName: 'Old School',
   packagePlatform: 'Android (APK)',
-  version: '1.0.0',
-  apkSize: '76.4 MB',
+  version: '1.1.0',
+  apkSize: '78.1 MB',
   // Hosted as a GitHub Release asset on this repo, so every publish
   // (build-from-repo hosts included) serves the APK. The release page is
-  // https://github.com/yedu-krish05/oldschoolweb/releases/tag/v1.0.0
+  // https://github.com/yedu-krish05/oldschoolweb/releases/tag/v1.1.0
   apkUrl:
-    'https://github.com/yedu-krish05/oldschoolweb/releases/download/v1.0.0/old-school.apk',
-  releasedAt: '2026-12-13',
+    'https://github.com/yedu-krish05/oldschoolweb/releases/download/v1.1.0/old-school.apk',
+  // GitHub Release asset metadata digest for v1.1.0 (verified at publish):
+  // "sha256:8d615bf1…b1c1c" — stored without the "sha256:" prefix.
+  apkSha256: '8d615bf10c6f90c8dd0521e5a162e44bcf9930b745d0e8fb20527646ef6b1c1c',
+  releasePageUrl: 'https://github.com/yedu-krish05/oldschoolweb/releases/tag/v1.1.0',
+  releasedAt: '2026-12-15',
   contactEmail: 'yedukrish88@gmail.com',
 }
 
@@ -116,6 +124,45 @@ export function isValidApkUrl(url: string | null | undefined): url is string {
   try {
     const parsed = new URL(trimmed)
     return parsed.protocol === 'https:' && parsed.hostname.includes('.')
+  } catch {
+    return false
+  }
+}
+
+const SHA256_HEX = /^[0-9a-fA-F]{64}$/
+
+/**
+ * Returns true only for a well-formed SHA-256 digest: exactly 64
+ * hexadecimal characters. Accepts surrounding whitespace (trimmed);
+ * does not accept the `sha256:` prefix or any other decoration.
+ */
+export function isValidSha256(value: string | null | undefined): value is string {
+  return typeof value === 'string' && SHA256_HEX.test(value.trim())
+}
+
+const GITHUB_RELEASE_PAGE_PATH = /^\/[^/]+\/[^/]+\/releases\/tag\/[^/]+$/
+
+/**
+ * Returns true only for a real GitHub release-page URL:
+ * `https://github.com/<owner>/<repo>/releases/tag/<tag>`.
+ * Plain HTTP, placeholder markers, look-alike hosts (subdomains or
+ * suffix tricks), and non-release GitHub paths are all rejected.
+ */
+export function isValidReleasePageUrl(url: string | null | undefined): url is string {
+  if (!url) return false
+  const trimmed = url.trim()
+  if (!trimmed.startsWith('https://')) return false
+  const lower = trimmed.toLowerCase()
+  if (PLACEHOLDER_MARKERS.some((marker) => lower.includes(marker))) {
+    return false
+  }
+  try {
+    const parsed = new URL(trimmed)
+    return (
+      parsed.protocol === 'https:' &&
+      parsed.hostname === 'github.com' &&
+      GITHUB_RELEASE_PAGE_PATH.test(parsed.pathname)
+    )
   } catch {
     return false
   }

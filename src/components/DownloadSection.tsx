@@ -1,5 +1,12 @@
-import { AlertCircle, Download, ShieldCheck, Smartphone } from 'lucide-react'
-import { RELEASE_CONFIG, isValidApkUrl, type ReleaseConfig } from '../config/release'
+import { useState } from 'react'
+import { AlertCircle, Copy, Download, ShieldCheck, Smartphone } from 'lucide-react'
+import {
+  RELEASE_CONFIG,
+  isValidApkUrl,
+  isValidReleasePageUrl,
+  isValidSha256,
+  type ReleaseConfig,
+} from '../config/release'
 import { BrandLogo } from './BrandLogo'
 import { Reveal } from './Reveal'
 
@@ -33,6 +40,36 @@ const INSTALL_STEPS = [
 
 export function DownloadSection({ config = RELEASE_CONFIG }: DownloadSectionProps) {
   const hasValidUrl = isValidApkUrl(config.apkUrl)
+  const hasValidReleasePage = isValidReleasePageUrl(config.releasePageUrl)
+  const hasValidChecksum = isValidSha256(config.apkSha256)
+  const [copyStatus, setCopyStatus] = useState('')
+
+  const apkFileName = (() => {
+    const apkUrl = config.apkUrl
+    if (!hasValidUrl || !apkUrl) return 'old-school.apk'
+    try {
+      const pathname = new URL(apkUrl, 'https://placeholder.invalid').pathname
+      return pathname.split('/').filter(Boolean).pop() ?? 'old-school.apk'
+    } catch {
+      return 'old-school.apk'
+    }
+  })()
+
+  const copyChecksum = async () => {
+    const digest = config.apkSha256?.trim()
+    if (!digest || !isValidSha256(digest)) return
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard API unavailable')
+      }
+      await navigator.clipboard.writeText(digest)
+      setCopyStatus('SHA-256 copied to clipboard.')
+    } catch {
+      setCopyStatus(
+        'Copy failed — select the checksum text above and copy it manually.',
+      )
+    }
+  }
 
   return (
     <section id="download" className="border-b border-[var(--border-paper)] py-16 sm:py-24">
@@ -136,7 +173,65 @@ export function DownloadSection({ config = RELEASE_CONFIG }: DownloadSectionProp
                   </p>
                 </div>
               )}
+              {hasValidUrl && (
+                <p className="mt-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  The download opens through GitHub (github.com) and is
+                  approximately {config.apkSize ?? '78.1 MiB'}. If it stalls
+                  or fails, open the GitHub release page below and select{' '}
+                  <span className="font-mono-code">{apkFileName}</span> there.
+                  Install only after the download has fully finished.
+                </p>
+              )}
+              {hasValidReleasePage && (
+                <p className="mt-2 text-xs leading-relaxed">
+                  <a
+                    href={config.releasePageUrl!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Direct download not working? Open the GitHub release page for Old School"
+                    className="font-semibold text-[var(--accent-pen)] underline decoration-[var(--accent-pen)]/40 underline-offset-2 hover:decoration-[var(--accent-pen)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-pen)]"
+                  >
+                    Direct download not working? Open GitHub Release Page
+                  </a>
+                </p>
+              )}
             </div>
+            {(hasValidUrl || hasValidChecksum) && (
+              <details className="mt-4 rounded-xl border border-[var(--border-paper)] bg-[var(--paper-bg)] p-4">
+                <summary className="cursor-pointer text-sm font-semibold text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-pen)]">
+                  APK details and SHA-256 checksum
+                </summary>
+                <div className="mt-3 space-y-2 text-sm text-[var(--ink-secondary)]">
+                  <p>
+                    File:{' '}
+                    <span className="font-mono-code font-semibold text-[var(--ink-primary)]">
+                      {apkFileName}
+                    </span>
+                  </p>
+                  {config.apkSize && <p>Size: {config.apkSize}</p>}
+                  {hasValidChecksum && (
+                    <>
+                      <p>SHA-256:</p>
+                      <code className="block break-all rounded-lg border border-[var(--border-paper)] bg-[var(--paper-alt)] p-3 font-mono-code text-xs leading-relaxed text-[var(--ink-primary)]">
+                        {config.apkSha256!.trim()}
+                      </code>
+                      <button
+                        type="button"
+                        onClick={() => void copyChecksum()}
+                        aria-label="Copy SHA-256 checksum"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--paper-alt)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--paper-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-pen)]"
+                      >
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        Copy SHA-256
+                      </button>
+                      <p role="status" aria-live="polite" className="text-xs">
+                        {copyStatus}
+                      </p>
+                    </>
+                  )}
+                </div>
+              </details>
+            )}
           </div>
           </Reveal>
 
